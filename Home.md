@@ -1,62 +1,92 @@
-# micahgen2.github.io
+# micahgen2.com uwu
 
-Welcome to the wiki for Micah Gentry's personal site — https://micahgen2.github.io/
+Welcome to the wiki for Micah's personal site — https://micahgen2.com :3
 
 ## What is this site?
 
-A personal site for Micah Gentry, developer and sysadmin. It is built as **MicahOS**, a fake desktop OS that runs in the browser.
+A pink personal site. Static HTML, CSS, and a little JavaScript, with a
+couple of Cloudflare Pages Functions doing the dynamic bits. No build
+step, no framework, no database. The files in the repo are the site.
 
-## MicahOS
+Live at https://micahgen2.com, hosted on Cloudflare Pages from the
+[micahgen2/micahgen2.github.io](https://github.com/micahgen2/micahgen2.github.io)
+repo. Pushes to `main` deploy automatically.
 
-Three modes, switchable from the top bar (saved in your browser):
+## Pages
 
-- **Linux** (default) — dark top panel, dock at the bottom, square-ish windows
-- **macOS** — translucent top bar, traffic-light window buttons, rounder windows, dock magnification
-- **Classic** — the old scrolling site, with a floating "Desktop" button to go back
+- **Home** (`index.html`) — the homepage
+- **Now** (`now.html`) — what Micah is up to lately
+- **Blog** (`blog.html` + `blog/`) — plain HTML posts, with an RSS feed
+  at https://micahgen2.com/feed.xml
+- **Guestbook** (`guestbook.html`) — sign it by opening a GitHub issue;
+  entries are fetched from open issues on the repo, no backend
+- **Search** (`search.html`) — site search over a static index, with
+  shareable `?q=` links. Press `/` anywhere to focus it
+- **Terms** (`tos.html`) and a custom **404** page
 
-### Apps
+## Features
 
-- **Terminal** — a fake terminal with a typeable prompt. Try `help`, `portal`, `cake`, `sudo`
-- **Browser** — an in-site browser that iframes pages. Many sites (GitHub, Twitter, Google) block framing and will stay blank
-- **Sandbox** — real Linux in the browser, via Unkernel (Alpine, fresh system every time, nothing saved)
-- **Projects, Repos, Homelab, About** — the site's sections, opened as draggable windows
-- **Rec Room Spotlight, Timeline, Files**
+- **Dark-pink theme toggle** on every page. Remembers your choice and
+  respects your system preference on first visit
+- **Site search** at https://micahgen2.com/search
+- **Blog filter**, plus reading aids on posts: progress bar, estimated
+  reading time, copy-link button
+- **Spotify now-playing card** on the homepage (says "nothing's playing
+  rn" when idle), powered by a Cloudflare Pages Function
+- **Guestbook backed by GitHub Issues**
+- **RSS feed**, sitemap, web app manifest, print styles
+- **curl easter egg**: `curl https://micahgen2.com` returns ASCII art
+  instead of HTML. Try it uwu
 
-## Console easter eggs
+## Repo structure
 
-Open the browser console on the site. There is a styled welcome message, an ASCII "Micah" banner, and an interactive API:
+- `index.html`, `now.html`, `blog.html`, `guestbook.html`,
+  `search.html`, `tos.html`, `404.html` — the pages
+- `blog/` — blog posts, one plain HTML file each
+- `feed.xml` — RSS feed for the blog
+- `assets/css/` — `style.css` is the main look, `features.css` is the
+  newer stuff (dark-pink theme, search, reading aids)
+- `assets/js/` — `features.js` powers the theme toggle, search, blog
+  filter, and post reading aids
+- `functions/` — Cloudflare Pages Functions:
+  - `functions/api/now-playing.js` — Spotify now-playing card (setup
+    notes in `docs/spotify-now-playing.md`)
+  - `functions/_middleware.js` — the curl easter egg
+- `manifest.webmanifest`, `sitemap.xml`, `robots.txt`, `favicon.svg`,
+  `og-image.png` — the usual site plumbing
+- `docs/` — notes for future Micah, including how to add a blog post
 
+## Running it locally
+
+It's static, so any file server works:
+
+```bash
+git clone https://github.com/micahgen2/micahgen2.github.io.git
+cd micahgen2.github.io
+python3 -m http.server 8000
 ```
-micah.help()
-micah.whoami()
-micah.portal()
-micah.cake()
-micah.sudo()
-micah.konami()
-micah.detect()
-```
 
-Konami code (up up down down left right left right B A) toggles CRT mode.
+Then open <http://localhost:8000>. Note the Pages Functions
+(now-playing, curl easter egg) only run on Cloudflare, so locally the
+Spotify card just stays quiet.
 
-## Visitor detection
+## Adding a blog post
 
-The console also prints a visitor check on load:
+Short version: copy a post in `blog/`, add a card in `blog.html`, an
+item in `feed.xml`, a URL in `sitemap.xml`, and an entry in the search
+index in `search.html`. Full steps in `docs/blog.md` in the repo.
 
-- **Crawler** — detected from the user-agent (Googlebot, Bingbot, Applebot, etc.)
-- **Likely VPN / datacenter** — guessed from the ISP/ASN name via an ipwho.is lookup
-- **Human visitor** — normal ISP, e.g. a home connection
+## Deployment and changes
 
-This only logs in the visitor's own console. Nothing is sent to Micah's server.
+Cloudflare Pages, connected to the repo. Pushes to `main` deploy
+automatically, no build command.
+
+Changes go through a branch and a pull request into `main`, reviewed
+before merging. No direct pushes to main, that's the rule uwu >w<
 
 ## Open source
 
-This site is open source under the MIT License. Source: https://github.com/micahgen2/micahgen2.github.io
+MIT License. Source:
+https://github.com/micahgen2/micahgen2.github.io
 
-Fork it, steal ideas from it, break it, make it yours.
-
-## Mirrors
-
-- GitHub Pages: https://micahgen2.github.io/
-- Netlify: https://micahgen2.netlify.app/
-- Vercel: https://micahgen2githubio.vercel.app/
-- Cloudflare Pages: https://micahgen2.pages.dev/
+Fork it, steal ideas from it, break it, make it yours :3
